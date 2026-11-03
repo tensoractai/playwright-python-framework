@@ -7,8 +7,8 @@ class TemplatesPage:
 
         self.templates_menu          = page.get_by_role("link", name="Templates")
         self.upload_new_template_btn = page.get_by_role("button", name="Upload New Template")
-        self.template_name_input = page.get_by_role('textbox', name= 'Template Name * Upload file *')
-        self.description_input = page.get_by_role('textbox', name='Description')
+        self.template_name_input = page.locator("input[data-testid*='create-template-modal-name-input']")
+        self.description_input = page.get_by_test_id('create-template-modal-description-textarea')
         self.file_upload = page.locator('label').filter(has_text='Click to upload')
         self.upload_button = page.get_by_role('button', name= 'Upload')
         self.template_names_list = page.locator('div[class*="medium text"]')
