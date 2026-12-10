@@ -12,7 +12,7 @@ class datasetsPage:
         self.create_button = page.get_by_role('button', name='Create' )
         self.dataset_names_list = page.locator('span[data-testid*="col-name"]')
         self.dataset_cell = page.locator('th[data-testid*="view-header-name"]')
-        self.upload_files_button = page.get_by_role('button',  name='Upload Files')
+        self.upload_files_button = page.get_by_test_id('dataset-detail-upload-btn')
         self.upload_files = page.locator('label').filter(has_text='Click to upload from this')
         self.upload_button = page.get_by_role('button', name= 'Upload',exact = True)
         self.files_name_list = page.locator("td[data-testid*='dataview-col-name'] div")

@@ -6,7 +6,7 @@ class FilesPage:
         self.page = page
         self.ui_utils = UIUtils(page)
 
-        self.files_menu = page.get_by_role("link", name="Files")
+        self.files_menu = page.get_by_test_id('files-upload-btn')
         self.invalid_file_error = page.get_by_text('files skipped (incompatible', exact= False)
         self.pagination_dropdown = page.locator("#itemsPerPage")
         self.search_btn = page.get_by_role('textbox', name= 'search' )
@@ -26,7 +26,7 @@ class FilesPage:
         self.create_button = page.get_by_role('button', name= 'Create' )
         self.add_items_datatype = page.locator("td[class*='center whitespace']")
         self.files_delete_success_popup = page.get_by_text('Successfully Detached File')
-        self.upload_files_tabs = page.locator("button[class*='pb-2 text']")
+        self.upload_files_tabs = page.get_by_test_id('files-upload-btn')
         self.search_datasets_input = page.get_by_role('textbox', name='Search datasets...')
         self.uploading_btn = page.get_by_text("Uploading", exact=True)
         self.failed_detached_file = page.get_by_text('Failed Detached File', exact=False)

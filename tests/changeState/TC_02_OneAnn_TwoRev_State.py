@@ -61,7 +61,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         action_factory.ui_utils.smart_wait()
         action_factory.ui_utils.click_element(action_factory.page_factory.datasets_page.click_dataset_file_name(Dataset_Name))
         action_factory.datasets_actions.upload_files_with_uploadBtn(*Dataset_Files)
-        action_factory.common_actions.validate_toast_msg("1 file added")
+        action_factory.common_actions.validate_toast_msg("1 file uploaded successfully.")
         action_factory.ui_utils.smart_wait()
         files_name_list = action_factory.ui_utils.grab_text_from_all(action_factory.page_factory.datasets_page.dataset_inside_file_name_list)
         print(f"Files names list: {files_name_list}")

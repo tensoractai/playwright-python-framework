@@ -5,7 +5,7 @@ class Userspage:
         self.page = page
         self.ui_utils = UIUtils(page)
         
-        self.user_menu = page.get_by_role('link', name='Users')
+        self.user_menu = page.get_by_test_id("sidenav-nav-users")
         self.create_user = page.get_by_role('button', name='Create User')
         self.enter_name = page.get_by_role('textbox', name='Enter Full Name')
         self.enter_email = page.get_by_role('textbox', name='Enter Email')
