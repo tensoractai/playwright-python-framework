@@ -1,0 +1,174 @@
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: admin13@autcompany.com
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: AutomationTest@123
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/login?next=%2F'> selector="button:has-text('Back to Login')">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/login?next=%2F'> selector="button:has-text('Back to Login')">
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: fmn.app@objectways.com
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/login?next=%2F'> selector='internal:text="Enter OTP"i'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/login?next=%2F'> selector='internal:text="Enter OTP"i'>
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: 3
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: 1
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: 5
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: 6
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: 8
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: 1
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/login?next=%2F'> selector='internal:role=heading[name="Select Your Organization"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/'> selector='internal:role=link[name="Home"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/'> selector='internal:role=heading[name="Welcome to"i]'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/'> selector='internal:role=heading[name="Welcome to"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/datasets'> selector='internal:role=button[name="Create Dataset"i]'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/datasets'> selector='internal:role=button[name="Create Dataset"i]'>
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: DS_ChangeState_1
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/datasets'> selector='th[data-testid*="view-header-name"]'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/datasets'> selector='th[data-testid*="view-header-name"]'>
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'hidden' within 200000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/datasets/497'> selector='internal:text="Uploading"i'>
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 50000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/datasets/497'> selector="div[class*='center gap-2 text'] ~ p:has-text('1 file uploaded successfully.')">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 50000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/datasets/497'> selector="div[class*='center gap-2 text'] ~ p:has-text('1 file uploaded successfully.')">
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/FilesUploaded.png and visible to Allure: FilesUploaded
+INFO     utils.helpers:helpers.py:197 Allure attachment added: Uploaded Files
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/templates'> selector='internal:role=button[name="Upload New Template"i]'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/templates'> selector='internal:role=button[name="Upload New Template"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: Template_ChangeState_1
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/templates'> selector='div[class*="medium text"] >> nth=0'>
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/TemplateCreated.png and visible to Allure: TemplateCreated
+INFO     utils.helpers:helpers.py:197 Allure attachment added: Template Name
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector='internal:role=button[name="Create workflow"i]'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector='internal:role=button[name="Create workflow"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: WF_ChangeState_1
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: Test workflow for automation
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector='.react-flow__pane'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector='.react-flow__pane'>
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-start'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-start'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-annotate'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-annotate'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-review'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-review'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-annotate'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-annotate'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-review'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-review'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-complete'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/workflows'> selector="div[class*='node-complete'] >> nth=0">
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/WorkflowCreated.png and visible to Allure: WorkflowCreated
+INFO     utils.helpers:helpers.py:197 Allure attachment added: Workflow Name
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/WorkFlowCreated.png and visible to Allure: WorkFlowCreated
+INFO     utils.helpers:helpers.py:197 Allure attachment added: WorkFlow Name
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects'> selector='internal:role=button[name="Create Project"i]'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects'> selector='internal:role=button[name="Create Project"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:55 Input filled with value: Project_ChangeState_1
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects'> selector='internal:text="PlaceholderProject Name*:"i'>
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects'> selector='internal:text="PlaceholderProject Name*:"i'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/Project Created.png and visible to Allure: Project Created
+INFO     utils.helpers:helpers.py:197 Allure attachment added: Project Name
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 10000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='internal:role=tab[name="Tasks"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='internal:text="TeamsAdd UsersRemove Selected"i'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='internal:role=button[name="Add Users"i]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:103 Element is visible within 5000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='internal:role=button[name="Add Users"i]'>
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/Annotator and Reviewer Added.png and visible to Allure: Annotator and Reviewer Added
+INFO     utils.helpers:helpers.py:197 Allure attachment added: Assigner List
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:44 Element hovered successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+ERROR    utils.ui_utils:ui_utils.py:141 Element did not reach state 'visible' after 3000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='project-tasks-success-toast-message >> internal:has-text="The task is successfully moved to Review 1 stage"i'>. Error: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("project-tasks-success-toast-message").filter(has_text="The task is successfully moved to Review 1 stage") to be visible
+
+ERROR    utils.ui_utils:ui_utils.py:106 Element did not become visible after 3000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='project-tasks-success-toast-message >> internal:has-text="The task is successfully moved to Review 1 stage"i'>. Error: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("project-tasks-success-toast-message").filter(has_text="The task is successfully moved to Review 1 stage") to be visible
+
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/File Status Changed to Review 1.png and visible to Allure: File Status Changed to Review 1
+INFO     utils.helpers:helpers.py:197 Allure attachment added: File Name
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:44 Element hovered successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+ERROR    utils.ui_utils:ui_utils.py:141 Element did not reach state 'visible' after 3000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='project-tasks-success-toast-message >> internal:has-text="The task is successfully moved to Complete stage"i'>. Error: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("project-tasks-success-toast-message").filter(has_text="The task is successfully moved to Complete stage") to be visible
+
+ERROR    utils.ui_utils:ui_utils.py:106 Element did not become visible after 3000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='project-tasks-success-toast-message >> internal:has-text="The task is successfully moved to Complete stage"i'>. Error: Locator.wait_for: Timeout 3000ms exceeded.
+Call log:
+  - waiting for locator("project-tasks-success-toast-message").filter(has_text="The task is successfully moved to Complete stage") to be visible
+
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/File Status Changed to Complete.png and visible to Allure: File Status Changed to Complete
+INFO     utils.helpers:helpers.py:197 Allure attachment added: File Name
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:181 Smart wait completed successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 30000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='internal:testid=[data-testid="task-export-popup"s]'>
+INFO     utils.ui_utils:ui_utils.py:138 Element reached state 'visible' within 60000ms → <Locator frame=<Frame name= url='https://fmn-staging.tensoract.com/projects/363'> selector='internal:testid=[data-testid="task-export-download-link"s]'>
+INFO     utils.ui_utils:ui_utils.py:22 Element clicked successfully.
+INFO     utils.helpers:helpers.py:94 Screenshot saved locally at: screenshots/changeState/TC_01_Check_change_state/ExportJSONEmptyPass.png and visible to Allure: ExportJSONEmptyPass
+INFO     utils.helpers:helpers.py:197 Allure attachment added: Export JSON Validation
