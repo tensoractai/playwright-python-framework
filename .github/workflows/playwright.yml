@@ -29,6 +29,7 @@ on:
         options:
           - objectwaysSanity
           - newCompanySanity
+          - changeState
           - AnnotatorReviewer
           - datasets
           - files
