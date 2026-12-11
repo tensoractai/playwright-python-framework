@@ -187,6 +187,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         for target_file in expected_files:
             annotator_action_factory.ui_utils.click_element(annotator_action_factory.page_factory.annotator_page.click_project_name(target_file))
             annotator_action_factory.ui_utils.smart_wait()
+            annotator_action_factory.reviewer_actions.wait_for_iframe_ready()
             claim_visible = annotator_action_factory.ui_utils.wait_for_visible_if_exists(
                 annotator_action_factory.page_factory.annotator_page.claim_button, timeout=5000
             )
@@ -207,6 +208,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
             if yes_visible:
                 annotator_action_factory.ui_utils.click_element(annotator_action_factory.page_factory.annotator_page.yes_button)
                 annotator_action_factory.ui_utils.smart_wait()
+            annotator_action_factory.reviewer_actions.wait_for_iframe_ready()
             claim_after = annotator_action_factory.ui_utils.wait_for_visible_if_exists(
                 annotator_action_factory.page_factory.annotator_page.claim_button, timeout=5000
             )
@@ -258,6 +260,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         for target_file in expected_files:
             reviewer_action_factory.ui_utils.click_element(reviewer_action_factory.page_factory.reviewer_page.click_project_name(target_file))
             reviewer_action_factory.ui_utils.smart_wait()
+            reviewer_action_factory.reviewer_actions.wait_for_iframe_ready()
             claim_visible = reviewer_action_factory.ui_utils.wait_for_visible_if_exists(
                 reviewer_action_factory.page_factory.reviewer_page.claim_button, timeout=5000
             )
@@ -294,6 +297,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         for target_file in expected_files:
             annotator_action_factory.ui_utils.click_element(annotator_action_factory.page_factory.annotator_page.click_project_name(target_file))
             annotator_action_factory.ui_utils.smart_wait()
+            annotator_action_factory.reviewer_actions.wait_for_iframe_ready()
             claim_visible = annotator_action_factory.ui_utils.wait_for_visible_if_exists(
                 annotator_action_factory.page_factory.annotator_page.claim_button, timeout=5000
             )
@@ -338,6 +342,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
             if yes_visible:
                 annotator_action_factory.ui_utils.click_element(annotator_action_factory.page_factory.annotator_page.yes_button)
                 annotator_action_factory.ui_utils.smart_wait()
+            reviewer_action_factory.reviewer_actions.wait_for_iframe_ready()
             claim_after = annotator_action_factory.ui_utils.wait_for_visible_if_exists(
                 annotator_action_factory.page_factory.annotator_page.claim_button, timeout=5000
             )

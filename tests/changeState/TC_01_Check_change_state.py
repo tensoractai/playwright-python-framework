@@ -29,25 +29,29 @@ def test_change_state_flow(before_each):
     message = ""
     try: 
         action_factory = before_each
-        Dataset_Name = test_data_inputs.Dataset_changeState
+        # Dataset Creation Functionality
+        action_factory.datasets_actions.click_datasets_menu()
+        action_factory.ui_utils.smart_wait()
+
+        dataset_names_list = action_factory.ui_utils.grab_text_from_all(action_factory.page_factory.datasets_page.dataset_names_list)
+        i = action_factory.helpers.resolve_next_index(dataset_names_list, test_data_inputs.Dataset_changeState)
+
+        Dataset_Name = test_data_inputs.Dataset_changeState.format(i=i) if "{i}" in test_data_inputs.Dataset_changeState else test_data_inputs.Dataset_changeState
         Dataset_Type = test_data_inputs.Dataset_changeState_Type        
         Dataset_Files = test_data_inputs.Dataset_Files
-        Template_Name = test_data_inputs.Template_changeState
+        Template_Name = test_data_inputs.Template_changeState.format(i=i) if "{i}" in test_data_inputs.Template_changeState else test_data_inputs.Template_changeState
         Template_Image = test_data_inputs.Template_Image
-        workflow_Name = test_data_inputs.workflow_Name
+        workflow_Name = test_data_inputs.workflow_Name.format(i=i) if "{i}" in test_data_inputs.workflow_Name else test_data_inputs.workflow_Name
         workflow_Nodes = test_data_inputs.workflow_Nodes
-        project_Name = test_data_inputs.project_Name
+        project_Name = test_data_inputs.project_Name.format(i=i) if "{i}" in test_data_inputs.project_Name else test_data_inputs.project_Name
         annotator_email = test_data_inputs.get_annotator_1_email(action_factory.helpers)
         reviewer_email = test_data_inputs.get_reviewer_1_email(action_factory.helpers)
 
-         # Dataset Creation Functionality
-        action_factory.datasets_actions.click_datasets_menu()
-        action_factory.ui_utils.smart_wait()
         action_factory.datasets_actions.create_dataset(dataset_name=Dataset_Name, dataset_type_name=Dataset_Type)
         action_factory.ui_utils.smart_wait()
         action_factory.ui_utils.click_element(action_factory.page_factory.datasets_page.click_dataset_file_name(Dataset_Name))
         action_factory.datasets_actions.upload_files_with_uploadBtn(*Dataset_Files)
-        action_factory.common_actions.validate_toast_msg("1 file added")
+        action_factory.common_actions.validate_toast_msg("1 file uploaded successfully.")
         action_factory.ui_utils.smart_wait()
         files_name_list = action_factory.ui_utils.grab_text_from_all(action_factory.page_factory.datasets_page.dataset_inside_file_name_list)
         print(f"Files names list: {files_name_list}")

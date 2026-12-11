@@ -92,8 +92,12 @@ class ProjectsActions:
     def export_and_validate_transcription_json(self, expected_files=None, expected_texts=None, unexpected_texts=None, fields=None, allow_empty=False):
         import json, zipfile
         self.ui_utils.click_element(self.page_factory.projects_page.tasks_table_master_checkbox)
+        self.ui_utils.click_element(self.page_factory.projects_page.export_json_btn)
+        self.ui_utils.element_wait_for(self.page_factory.projects_page.task_export_popup, timeout=30000)
+        if not self.ui_utils.element_wait_for(self.page_factory.projects_page.task_export_download_link, timeout=60000):
+            raise Exception("Export download link did not become visible in task-export-popup within 60s.")
         with self.page_factory.projects_page.page.expect_download() as download_info:
-            self.ui_utils.click_element(self.page_factory.projects_page.export_json_btn)
+            self.ui_utils.click_element(self.page_factory.projects_page.task_export_download_link)
         download_path = download_info.value.path()
 
         raw_items, project_name = [], None

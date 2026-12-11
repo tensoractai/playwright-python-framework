@@ -75,14 +75,14 @@ class test_data_inputs:
                 return val
         return cls.reviewer_2_email.format(i=1) if "{i}" in cls.reviewer_2_email else cls.reviewer_2_email
 
-    Dataset_changeState = "DS_ChangeState_01"
+    Dataset_changeState = "DS_ChangeState_{i}"
     Dataset_changeState_Type = "Image"
     Dataset_Files = ["image/Testing Image.jpg"]
-    Template_changeState = "Template_ChangeState_01"
+    Template_changeState = "Template_ChangeState_{i}"
     Template_Image = ["template/Image Template.zip"]
-    workflow_Name = "WF_ChangeState_01"
+    workflow_Name = "WF_ChangeState_{i}"
     workflow_Nodes = ["Start", "Annotate", "Review", "Annotate", "Review", "Complete"]
-    project_Name  = "Project_ChangeState_01"
+    project_Name  = "Project_ChangeState_{i}"
 
     Dataset_changeState_02 = "DS_ChangeState_{i}"
     Template_changeState_02 = "Template_ChangeState_{i}"

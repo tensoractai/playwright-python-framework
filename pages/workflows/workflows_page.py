@@ -13,7 +13,7 @@ class WorkflowsPage:
         self.next_button = page.get_by_role('button', name= 'Next')
         self.workflow_chart = page.locator('.react-flow__pane')
         self.nodes_in_chart = page.locator("div[class*='node-start']")
-        self.plus_icon = page.locator("svg[class*='lucide-plus']")
+        self.plus_icon = page.locator("div[data-testid*='workflow-node'] svg[class*='lucide-plus']")
         self.save_btn = page.get_by_role("button", name="Save")
         self.close_btn = page.get_by_role('button', name= 'Close' )
         self.template_applied_name = page.locator('div[class*="medium cursor"]')
