@@ -9,9 +9,9 @@ def before_each(page):
     action_factory = ActionFactory(page)
     action_factory.helpers._screenshot_failures.clear()
     url = action_factory.helpers.fetch_dotenv("Execution_url")
-    email = action_factory.helpers.fetch_dotenv("company_Username")
-    password = action_factory.helpers.fetch_dotenv("company_Password")
-    company_Name = action_factory.helpers.fetch_dotenv("company_Name")
+    email = test_data_inputs.get_company_admin_email(action_factory.helpers)
+    password = test_data_inputs.updated_new_password
+    company_Name = test_data_inputs.get_company_name(action_factory.helpers)
     diff_email = action_factory.helpers.fetch_dotenv("MICROSOFT_OTP_EMAIL")
     # Login as Admin
     action_factory.login_actions.perform_login(
@@ -50,12 +50,12 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         project_Name = test_data_inputs.project_Name_02.format(i=i) if "{i}" in test_data_inputs.project_Name_02 else test_data_inputs.project_Name_02
         
         url = action_factory.helpers.fetch_dotenv("Execution_url")
-        company_Name = action_factory.helpers.fetch_dotenv("company_Name")
+        company_Name = test_data_inputs.get_company_name(action_factory.helpers)
         diff_email = action_factory.helpers.fetch_dotenv("MICROSOFT_OTP_EMAIL")
-        annotator_email = action_factory.helpers.fetch_dotenv("annotator_Username")
-        annotator_password = action_factory.helpers.fetch_dotenv("annotator_Password")
-        reviewer_email = action_factory.helpers.fetch_dotenv("reviewer_Username")
-        reviewer_password = action_factory.helpers.fetch_dotenv("reviewer_Password")
+        annotator_email = test_data_inputs.get_annotator_1_email(action_factory.helpers)
+        annotator_password = test_data_inputs.updated_new_password
+        reviewer_email = test_data_inputs.get_reviewer_1_email(action_factory.helpers)
+        reviewer_password = test_data_inputs.updated_new_password
 
         action_factory.datasets_actions.create_dataset(dataset_name=Dataset_Name, dataset_type_name=Dataset_Type)
         action_factory.ui_utils.smart_wait()

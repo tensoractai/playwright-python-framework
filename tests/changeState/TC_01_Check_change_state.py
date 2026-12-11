@@ -7,9 +7,9 @@ from tests.changeState.test_data_inputs import test_data_inputs
 def before_each(page):
     action_factory = ActionFactory(page)
     url = action_factory.helpers.fetch_dotenv("Execution_url")
-    email = action_factory.helpers.fetch_dotenv("company_Username")
-    password = action_factory.helpers.fetch_dotenv("company_Password")
-    company_Name = action_factory.helpers.fetch_dotenv("company_Name")
+    email = test_data_inputs.get_company_admin_email(action_factory.helpers)
+    password = test_data_inputs.updated_new_password
+    company_Name = test_data_inputs.get_company_name(action_factory.helpers)
     diff_email = action_factory.helpers.fetch_dotenv("MICROSOFT_OTP_EMAIL")
     # Login
     action_factory.login_actions.perform_login(
@@ -37,8 +37,8 @@ def test_change_state_flow(before_each):
         workflow_Name = test_data_inputs.workflow_Name
         workflow_Nodes = test_data_inputs.workflow_Nodes
         project_Name = test_data_inputs.project_Name
-        annotator_email = action_factory.helpers.fetch_dotenv("annotator_Username")
-        reviewer_email = action_factory.helpers.fetch_dotenv("reviewer_Username")
+        annotator_email = test_data_inputs.get_annotator_1_email(action_factory.helpers)
+        reviewer_email = test_data_inputs.get_reviewer_1_email(action_factory.helpers)
 
          # Dataset Creation Functionality
         action_factory.datasets_actions.click_datasets_menu()

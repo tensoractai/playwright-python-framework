@@ -22,7 +22,7 @@ VIDEO = True
 
 
 TEST_FILES = [
-            "tests/changeState/TC_02*.py"
+            "tests/changeState/TC_00_All_Create_New_Company.py"
             ]
 
 if __name__ == "__main__":
