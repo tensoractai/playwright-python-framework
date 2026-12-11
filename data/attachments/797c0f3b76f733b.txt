@@ -1,0 +1,20 @@
+Locator.click: Timeout 5000ms exceeded.
+Call log:
+  - waiting for get_by_role("button", name="Add Users")
+    - locator resolved to <button type="button" data-testid="project-teams-add-users-btn" class="group relative flex items-stretch justify-center p-0.5 text-center transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow] focus:z-10 focus:outline-none bg-[#42379C] text-white hover:bg-[#5a4ecc] focus:ring-4 focus:ring-purple-300 disabled:hover:bg-[#42379C] rounded-lg font-medium text-[12px] w-[151px]">…</button>
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  - retrying click action
+    - waiting for element to be visible, enabled and stable
+    - element is not visible
+  - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not visible
+    - retrying click action
+      - waiting 100ms
+    10 × waiting for element to be visible, enabled and stable
+       - element is not visible
+     - retrying click action
+       - waiting 500ms
