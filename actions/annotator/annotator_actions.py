@@ -1,3 +1,4 @@
+import re
 from pages.page_factory import PageFactory
 from utils.ui_utils import UIUtils
 from utils.helpers import Helpers
@@ -107,26 +108,37 @@ class AnnotatorActions:
         self.ui_utils.keyboard_press('Enter')
         self.ui_utils.smart_wait()
 
-    def edit_old_annotation(self, object_name, from_coords=None, to_coords=None, edit_coords=None):
-        labels_section = self.frame.locator("#labelsSection")
-        if not self.ui_utils.is_element_visible(labels_section, timeout=2000):
-            labels_bar = self.page_factory.annotator_page.labels_header_bar
-            if self.ui_utils.is_element_visible(labels_bar, timeout=3000):
-                self.ui_utils.click_element(labels_bar)
+    def _select_label_item(self, object_name):
+        """Ensure the labels panel and class folder are expanded, then select the label row."""
+        label_item = self.page_factory.annotator_page.get_label_item(object_name)
+        if not self.ui_utils.is_element_visible(label_item, timeout=2000):
+            labels_section = self.frame.locator("#labelsSection")
+            any_label_row = self.frame.locator("div[id^='label-row-']").first
+            if not self.ui_utils.is_element_visible(labels_section, timeout=1500) or not self.ui_utils.is_element_visible(any_label_row, timeout=1500):
+                labels_bar = self.page_factory.annotator_page.labels_header_bar
+                if self.ui_utils.is_element_visible(labels_bar, timeout=3000):
+                    self.ui_utils.click_element(labels_bar)
+                    self.ui_utils.smart_wait()
+
+        if not self.ui_utils.is_element_visible(label_item, timeout=2000):
+            folder_pattern = re.compile(rf"^\s*{re.escape(object_name)}\b", re.IGNORECASE)
+            section_folder = self.frame.locator("#labelsSection").get_by_text(folder_pattern).first
+            if self.ui_utils.is_element_visible(section_folder, timeout=2000):
+                self.ui_utils.click_element(section_folder)
                 self.ui_utils.smart_wait()
 
-        # If the specific annotation row is not visible, expand the class folder if collapsed
-        label_item = self.page_factory.annotator_page.get_label_item(object_name)
         if not self.ui_utils.is_element_visible(label_item, timeout=2000):
             folder_header = self.frame.locator("#instructionContainer").get_by_text(object_name, exact=True).first
             if self.ui_utils.is_element_visible(folder_header, timeout=2000):
                 self.ui_utils.click_element(folder_header)
                 self.ui_utils.smart_wait()
 
-        # Click label row for object in labelsSection
         label_item.wait_for(state="visible", timeout=10000)
         self.ui_utils.click_element(label_item)
         self.ui_utils.smart_wait()
+
+    def edit_old_annotation(self, object_name, from_coords=None, to_coords=None, edit_coords=None):
+        self._select_label_item(object_name)
 
         img_element = self.page_factory.annotator_page.main_video_image
         img_element.wait_for(state="visible", timeout=10000)
@@ -182,23 +194,7 @@ class AnnotatorActions:
         self.ui_utils.smart_wait()
 
     def erase_annotation(self, object_name, erase_coords=None):
-        labels_section = self.frame.locator("#labelsSection")
-        if not self.ui_utils.is_element_visible(labels_section, timeout=2000):
-            labels_bar = self.page_factory.annotator_page.labels_header_bar
-            if self.ui_utils.is_element_visible(labels_bar, timeout=3000):
-                self.ui_utils.click_element(labels_bar)
-                self.ui_utils.smart_wait()
-
-        label_item = self.page_factory.annotator_page.get_label_item(object_name)
-        if not self.ui_utils.is_element_visible(label_item, timeout=2000):
-            folder_header = self.frame.locator("#instructionContainer").get_by_text(object_name, exact=True).first
-            if self.ui_utils.is_element_visible(folder_header, timeout=2000):
-                self.ui_utils.click_element(folder_header)
-                self.ui_utils.smart_wait()
-
-        label_item.wait_for(state="visible", timeout=10000)
-        self.ui_utils.click_element(label_item)
-        self.ui_utils.smart_wait()
+        self._select_label_item(object_name)
 
         img_element = self.page_factory.annotator_page.main_video_image
         img_element.wait_for(state="visible", timeout=10000)
@@ -237,23 +233,7 @@ class AnnotatorActions:
         self.ui_utils.smart_wait()
 
     def delete_annotation(self, object_name):
-        labels_section = self.frame.locator("#labelsSection")
-        if not self.ui_utils.is_element_visible(labels_section, timeout=2000):
-            labels_bar = self.page_factory.annotator_page.labels_header_bar
-            if self.ui_utils.is_element_visible(labels_bar, timeout=3000):
-                self.ui_utils.click_element(labels_bar)
-                self.ui_utils.smart_wait()
-
-        label_item = self.page_factory.annotator_page.get_label_item(object_name)
-        if not self.ui_utils.is_element_visible(label_item, timeout=2000):
-            folder_header = self.frame.locator("#instructionContainer").get_by_text(object_name, exact=True).first
-            if self.ui_utils.is_element_visible(folder_header, timeout=2000):
-                self.ui_utils.click_element(folder_header)
-                self.ui_utils.smart_wait()
-
-        label_item.wait_for(state="visible", timeout=10000)
-        self.ui_utils.click_element(label_item)
-        self.ui_utils.smart_wait()
+        self._select_label_item(object_name)
 
         # Press Delete to delete selected annotation
         self.ui_utils.keyboard_press('Delete')
