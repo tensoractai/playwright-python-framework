@@ -38,17 +38,21 @@ def test_create_new_company_and_users(before_each):
         company_names_list = action_factory.ui_utils.grab_text_from_all(action_factory.page_factory.superuser_page.company_name_list)
         i = action_factory.helpers.resolve_next_index(company_names_list, test_data_inputs.company_name)
 
-        existing_table_texts = {
+        existing_table_texts = [
             text.strip().lower()
             for text in action_factory.ui_utils.grab_text_from_all(action_factory.page.locator("table td"))
-        }
-        email_domain = test_data_inputs.email_domain
-        if email_domain.lower() in existing_table_texts:
-            domain_prefix, domain_suffix = email_domain.split(".", 1)
-            domain_idx = 1
-            while f"{domain_prefix}{domain_idx}.{domain_suffix}".lower() in existing_table_texts:
-                domain_idx += 1
-            email_domain = f"{domain_prefix}{domain_idx}.{domain_suffix}"
+        ]
+        base_domain = test_data_inputs.email_domain
+        domain_prefix, domain_suffix = base_domain.split(".", 1)
+        domain_idx = i - 1 if i > 1 else 0
+
+        def build_domain(idx):
+            return base_domain if idx == 0 else f"{domain_prefix}{idx}.{domain_suffix}"
+
+        email_domain = build_domain(domain_idx)
+        while any(email_domain.lower() in text for text in existing_table_texts):
+            domain_idx += 1
+            email_domain = build_domain(domain_idx)
         
         company_name = test_data_inputs.company_name.format(i=i) if "{i}" in test_data_inputs.company_name else test_data_inputs.company_name
         company_admin_email = test_data_inputs.company_admin_email.format(i=i) if "{i}" in test_data_inputs.company_admin_email else test_data_inputs.company_admin_email
