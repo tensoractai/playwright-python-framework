@@ -150,6 +150,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         action_factory.ui_utils.click_element(action_factory.page_factory.projects_page.click_projects_name(project_Name))
         action_factory.ui_utils.element_wait_for(action_factory.page_factory.projects_page.task_panel, timeout=10000)
         action_factory.projects_actions.click_teams_tab()
+        action_factory.ui_utils.smart_wait()
         action_factory.projects_actions.add_users(role="Annotator", email_address=annotator_email)
         action_factory.projects_actions.add_users(role="Reviewer", email_address=reviewer_email)
         action_factory.ui_utils.smart_wait()
