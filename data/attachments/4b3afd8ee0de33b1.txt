@@ -1,0 +1,3 @@
+Locator.wait_for: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("iframe").content_frame.locator("div[id^='label-row-']").filter(has_text=re.compile(r"\bPerson\b", re.IGNORECASE)).first to be visible
