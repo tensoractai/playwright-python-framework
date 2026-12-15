@@ -1,0 +1,1 @@
+Teams panel is not visible after clicking the Teams tab.

@@ -1,0 +1,1 @@
+{'Testing Image.jpg': [], 'project_name': None, 'transcriptions': {'Testing Image.jpg': []}, 'records': [], 'custom_data': {}}
