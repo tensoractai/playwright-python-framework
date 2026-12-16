@@ -132,7 +132,13 @@ class Helpers:
         # Capture current screenshot
         if locator is not None:
             locator.wait_for(state="visible", timeout=10000)
-            screenshot_bytes = locator.screenshot(path=actual_path)
+            locator.scroll_into_view_if_needed()
+            self.page.wait_for_timeout(300)
+            box = locator.bounding_box()
+            if box and box.get("width", 0) > 0 and box.get("height", 0) > 0:
+                screenshot_bytes = self.page.screenshot(path=actual_path, clip=box)
+            else:
+                screenshot_bytes = locator.screenshot(path=actual_path)
         else:
             screenshot_bytes = self.page.screenshot(path=actual_path, full_page=True)
 

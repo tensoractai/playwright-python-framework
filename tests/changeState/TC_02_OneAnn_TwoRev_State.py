@@ -481,12 +481,12 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
             # Click the file name and wait for Iframe load and use compare screenshot
             action_factory.ui_utils.click_element(action_factory.page_factory.projects_page.click_task_file_name(target_fname))
             action_factory.ui_utils.smart_wait()
-            reviewer_action_factory.reviewer_actions.wait_for_iframe_ready()
+            action_factory.reviewer_actions.wait_for_iframe_ready()
             claim_visible = action_factory.ui_utils.wait_for_visible_if_exists(
                 action_factory.page_factory.annotator_page.claim_button, timeout=5000
             )
             if claim_visible:
-                reviewer_action_factory.reviewer_actions.wait_for_iframe_ready()
+                action_factory.reviewer_actions.wait_for_iframe_ready()
                 action_factory.ui_utils.click_element(action_factory.page_factory.annotator_page.claim_button)
                 action_factory.ui_utils.smart_wait()
 
