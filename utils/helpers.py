@@ -16,6 +16,7 @@ from PIL import Image, ImageChops, ImageEnhance
 
 class Helpers:
     _screenshot_failures = []
+    _used_otp_message_ids = set()
 
     def assert_screenshot_comparisons(self):
         if Helpers._screenshot_failures:
@@ -227,7 +228,7 @@ class Helpers:
             authority=authority
         )
         start_time = time.time()
-        min_received_time = start_time - 15
+        min_received_time = start_time - 5
         while time.time() - start_time < timeout:
             print("Checking Microsoft mailbox for new OTP...")
             try:
@@ -248,6 +249,9 @@ class Helpers:
                 response.raise_for_status()
                 messages = response.json().get("value", [])
                 for message in messages:
+                    msg_id = message.get("id")
+                    if msg_id and msg_id in Helpers._used_otp_message_ids:
+                        continue
                     received_time = message.get("receivedDateTime", "")
                     if received_time:
                         try:
@@ -272,6 +276,8 @@ class Helpers:
                     )
                     if otp_match:
                         otp_value = otp_match.group(1) if otp_match.groups() else otp_match.group(0)
+                        if msg_id:
+                            Helpers._used_otp_message_ids.add(msg_id)
                         print(f"NEW OTP received successfully: {otp_value}")
                         return otp_value
             except requests.RequestException as e:

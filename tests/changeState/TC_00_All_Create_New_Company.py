@@ -1,6 +1,7 @@
 import allure
 import pytest
 from actions.action_factory import ActionFactory
+from run_tests import VIEWPORT
 from tests.changeState.test_data_inputs import test_data_inputs
 
 @pytest.fixture
@@ -190,7 +191,7 @@ def test_create_new_company_and_users(before_each):
             assert False, message
 
         # Open New Browser and Login Company Admin User Settings 
-        new_context = action_factory.page.context.browser.new_context()
+        new_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
         new_page = new_context.new_page()
         new_action_factory = ActionFactory(new_page)
         new_action_factory.login_actions.perform_login_new_user(url=url, email=company_admin_email, password=default_password)
@@ -214,7 +215,7 @@ def test_create_new_company_and_users(before_each):
             assert False, message
             
         # Open New browser and Login Annotator 1
-        new_context = action_factory.page.context.browser.new_context()
+        new_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
         new_page = new_context.new_page()
         new_action_factory = ActionFactory(new_page)
         new_action_factory.ui_utils.smart_wait()
@@ -239,7 +240,7 @@ def test_create_new_company_and_users(before_each):
             assert False, message
 
         # Open New browser and Login Annotator 2
-        new_context = action_factory.page.context.browser.new_context()
+        new_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
         new_page = new_context.new_page()
         new_action_factory = ActionFactory(new_page)
         new_action_factory.ui_utils.smart_wait()
@@ -264,7 +265,7 @@ def test_create_new_company_and_users(before_each):
             assert False, message
         
         # Open New Browser and Login reviewer 1 
-        new_context = action_factory.page.context.browser.new_context()
+        new_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
         new_page = new_context.new_page()
         new_action_factory = ActionFactory(new_page)
         new_action_factory.ui_utils.smart_wait()
@@ -289,7 +290,7 @@ def test_create_new_company_and_users(before_each):
             assert False, message
 
         # Open New Browser and Login reviewer 2 
-        new_context = action_factory.page.context.browser.new_context()
+        new_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
         new_page = new_context.new_page()
         new_action_factory = ActionFactory(new_page)
         new_action_factory.ui_utils.smart_wait()
