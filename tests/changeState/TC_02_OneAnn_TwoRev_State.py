@@ -2,7 +2,6 @@ from asyncio import timeout
 import allure
 import pytest
 from actions.action_factory import ActionFactory
-from run_tests import VIEWPORT
 from tests.changeState.test_data_inputs import test_data_inputs
 
 @pytest.fixture
@@ -172,7 +171,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         #......................................................................................................................
         
         # Annotator Claim Task and Drop 2 Segment and Save :
-        annotator_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
+        annotator_context = action_factory.page.context.browser.new_context()
         annotator_page = annotator_context.new_page()
         annotator_action_factory = ActionFactory(annotator_page)
         active_action_factory = annotator_action_factory
@@ -244,7 +243,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
                 assert False, message
         #.....................................................................................................................................
         # Login as Reviewer 2 and drop 2 segment and Reject the Task: 
-        reviewer_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
+        reviewer_context = action_factory.page.context.browser.new_context()
         reviewer_page = reviewer_context.new_page()
         reviewer_action_factory = ActionFactory(reviewer_page)
         active_action_factory = reviewer_action_factory
@@ -338,14 +337,14 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
             # Submit the file
             annotator_action_factory.ui_utils.click_element(annotator_action_factory.page_factory.annotator_page.image_submit_annotation)
             annotator_action_factory.ui_utils.smart_wait()
-            reviewer_action_factory.reviewer_actions.wait_for_iframe_ready()
+            annotator_action_factory.reviewer_actions.wait_for_iframe_ready()
             yes_visible = annotator_action_factory.ui_utils.wait_for_visible_if_exists(
                 annotator_action_factory.page_factory.annotator_page.yes_button, timeout=3000
             )
             if yes_visible:
                 annotator_action_factory.ui_utils.click_element(annotator_action_factory.page_factory.annotator_page.yes_button)
                 annotator_action_factory.ui_utils.smart_wait()
-            reviewer_action_factory.reviewer_actions.wait_for_iframe_ready()
+            annotator_action_factory.reviewer_actions.wait_for_iframe_ready()
             annotator_action_factory.ui_utils.smart_wait()
             claim_after = annotator_action_factory.ui_utils.wait_for_visible_if_exists(
                 annotator_action_factory.page_factory.annotator_page.claim_button, timeout=5000
@@ -361,7 +360,15 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
         reviewer_action_factory.ui_utils.click_element(reviewer_action_factory.page_factory.reviewer_page.home_menu)
         reviewer_action_factory.ui_utils.click_element(reviewer_action_factory.page_factory.reviewer_page.tasks_menu)
         reviewer_action_factory.ui_utils.smart_wait()
-        reviewer_action_factory.ui_utils.click_element(reviewer_action_factory.page_factory.reviewer_page.click_project_name(project_Name))
+        project_locator = reviewer_action_factory.page_factory.reviewer_page.click_project_name(project_Name)
+        for _ in range(3):
+            if reviewer_action_factory.ui_utils.wait_for_visible_if_exists(project_locator, timeout=5000):
+                break
+            reviewer_action_factory.page.reload()
+            reviewer_action_factory.ui_utils.smart_wait()
+            reviewer_action_factory.ui_utils.click_element(reviewer_action_factory.page_factory.reviewer_page.tasks_menu)
+            reviewer_action_factory.ui_utils.smart_wait()
+        reviewer_action_factory.ui_utils.click_element(project_locator)
         reviewer_action_factory.ui_utils.smart_wait()
 
         for target_file in expected_files:
@@ -402,7 +409,7 @@ def test_change_state_oneAnn_TwoRev_State(before_each):
                 reviewer_action_factory.ui_utils.smart_wait()
         # .........................................................................................................................................................
         #  Login as Reviewer 2 and again re apply erased segment and Approve the Task :
-        reviewer2_context = action_factory.page.context.browser.new_context(viewport=VIEWPORT, ignore_https_errors=True)
+        reviewer2_context = action_factory.page.context.browser.new_context()
         reviewer2_page = reviewer2_context.new_page()
         reviewer2_action_factory = ActionFactory(reviewer2_page)
         active_action_factory = reviewer2_action_factory
