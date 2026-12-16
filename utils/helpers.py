@@ -133,28 +133,10 @@ class Helpers:
         if locator is not None:
             locator.wait_for(state="visible", timeout=10000)
             self.page.wait_for_timeout(300)
-            img_rect = locator.evaluate(
-                "el => { const r = el.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: r.height }; }"
-            )
-            is_in_iframe = locator.evaluate("() => window !== window.parent")
-            if is_in_iframe:
-                iframe_box = self.page.locator("iframe").first.bounding_box() or {"x": 0, "y": 0}
-                clip = {
-                    "x": max(0, iframe_box["x"] + img_rect["x"]),
-                    "y": max(0, iframe_box["y"] + img_rect["y"]),
-                    "width": img_rect["width"],
-                    "height": img_rect["height"],
-                }
-            else:
-                clip = {
-                    "x": max(0, img_rect["x"]),
-                    "y": max(0, img_rect["y"]),
-                    "width": img_rect["width"],
-                    "height": img_rect["height"],
-                }
-
-            if clip["width"] > 0 and clip["height"] > 0:
-                screenshot_bytes = self.page.screenshot(path=actual_path, clip=clip)
+            box = locator.bounding_box()
+            self.logger.info(f"Screenshot clip box for '{name}': {box}")
+            if box and box.get("width", 0) > 0 and box.get("height", 0) > 0:
+                screenshot_bytes = self.page.screenshot(path=actual_path, clip=box)
             else:
                 screenshot_bytes = locator.screenshot(path=actual_path)
         else:
