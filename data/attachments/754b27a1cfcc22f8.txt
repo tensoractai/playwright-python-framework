@@ -1,0 +1,1 @@
+Screenshot comparison FAILED for '01_Annotator_Testing Image.jpg_2Segment'. Base and Actual screenshots do not match (Diff Ratio: 34.53%).
