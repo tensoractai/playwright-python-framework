@@ -1,0 +1,7 @@
+Screenshot comparison failures:
+Screenshot comparison FAILED for '01_Annotator_Testing Image.jpg_2Segment'. Base and Actual screenshots do not match (Diff Ratio: 38.54%).
+Screenshot comparison FAILED for '02_Reviewer2_Testing Image.jpg_Drop2_Segment_Reject'. Base and Actual screenshots do not match (Diff Ratio: 42.84%).
+Screenshot comparison FAILED for '03_Annotator_Testing Image.jpg_Drop1_Edit1_Reviewer_Segment'. Base and Actual screenshots do not match (Diff Ratio: 46.96%).
+Screenshot comparison FAILED for '04_Reviewer1_Testing Image.jpg_Edit1_Annotator_Erase1_Reviewer2_Segment'. Base and Actual screenshots do not match (Diff Ratio: 47.11%).
+Screenshot comparison FAILED for '05_Reviewer2_Testing Image.jpg_Edit_Erased_Segment_Reapply1'. Base and Actual screenshots do not match (Diff Ratio: 48.47%).
+Screenshot comparison FAILED for '06_Admin_Testing Image.jpg_Completed_Segment'. Base and Actual screenshots do not match (Diff Ratio: 46.37%).
